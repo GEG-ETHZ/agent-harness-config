@@ -125,6 +125,18 @@ repos:
         args: [--ignore-case]
         entry: '(co-authored-by:.*|generated (with|by) \[?)(claude|anthropic|copilot|cursor|gemini|codex|chatgpt|openai)'
 
+      # custom/rules/repo.md: no repository keeps a changelog; what changed is the release,
+      # written from the merged pull requests' titles. Fails a commit that adds or edits a
+      # CHANGELOG.md in any case and folder; repos copy this hook from here. This repo's own
+      # CHANGELOG.md is excluded until it is deleted, together with the release step that
+      # reads it.
+      - id: no-changelog
+        name: no CHANGELOG.md (the release lists what changed)
+        language: fail
+        entry: 'No CHANGELOG.md: what changed is the release, written from the merged pull requests'
+        files: '(?i)(^|/)changelog\.md$'
+        exclude: '^CHANGELOG\.md$'
+
       # custom/rules/git.md: no emoji in a commit message. Same ranges as
       # tools/hooks/block-commit-emoji.py, which covers repos without this hook.
       # pygrep matches bytes, where \U escapes are invalid, so the set is spelled as
