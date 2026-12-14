@@ -51,12 +51,14 @@ detect-private-key), `uv-lock`, `gitleaks`.
 mypy runs as a **`local`** hook (`entry: uv run mypy`) — the upstream mirror runs isolated,
 can't see project deps, and invents import errors.
 
-Add `commit-msg` pygrep hooks rejecting AI attribution (`Co-Authored-By` trailers and
+Add the `no-changelog` hook, `commit-msg` pygrep hooks rejecting AI attribution (`Co-Authored-By` trailers and
 "Generated with" lines) and emoji, a PR workflow that runs the attribution hook on the PR
 description, and a hook rejecting `"type": "service_account"` in JSON. Copy the hooks and
 `pr-description.yml` from the harness repo.
 
 ## Also at the root
 
-`LICENSE` (Apache-2.0) with `NOTICE`, `CHANGELOG.md`, `.editorconfig`, `.python-version`,
-`.env.example` listing every variable with no values, a committed `uv.lock`.
+`LICENSE` (Apache-2.0) with `NOTICE`, `.editorconfig`, `.python-version`, `.env.example`
+listing every variable with no values, a committed `uv.lock`. No `CHANGELOG.md`: the release
+lists the merged pull requests. Ledgers are one file per row, `.agent/<ledger>/<PR-or-issue
+number>-<slug>.md`, so branches never edit one file; `make ledgers` prints the overview.

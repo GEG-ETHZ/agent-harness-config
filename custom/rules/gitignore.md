@@ -26,7 +26,7 @@ and it reaches a shared branch the first time somebody runs `git add -A`.
 one reader, and stale within a week. **If the repo already tracks one, ask whether to keep
 it in version control before changing anything**; do not silently untrack a file somebody
 is relying on. When the answer is to keep it, say so in a comment above the line you
-removed. Conclusions worth keeping graduate into `README.md`, `AGENTS.md` or `CHANGELOG.md`.
+removed. Conclusions worth keeping graduate into `README.md` or `AGENTS.md`.
 
 If a file is already tracked, adding it here does nothing — `git rm --cached <file>` is
 what stops it, and that is a change worth mentioning rather than slipping into a commit.
